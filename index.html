@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Achadinhos Shopee - Os melhores produtos em um só lugar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      font-family: 'Inter', sans-serif;
+      color: #f0f0f0;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ee4d2e;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header {
+      background: #0a0a0a;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 30%, #dddddd 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    .logo span {
+      color: #ee4d2e;
+      background: none;
+      font-weight: 800;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      color: #aaa;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+    }
+    .search-box {
+      display: flex;
+      background: #1e1e1e;
+      border-radius: 48px;
+      border: 1px solid #2c2c2c;
+      transition: all 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: #ee4d2e;
+      box-shadow: 0 0 0 2px rgba(238, 77, 46, 0.2);
+    }
+    .search-box i {
+      padding: 12px 0 12px 18px;
+      color: #aaa;
+      font-size: 1rem;
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 12px 12px 12px 6px;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+      font-weight: 400;
+    }
+    .search-box input::placeholder {
+      color: #6c6c6c;
+      font-weight: 300;
+    }
+
+    .categories-section {
+      margin: 28px 0 20px;
+    }
+    .categories-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .categories-title h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .clear-filters {
+      background: none;
+      border: none;
+      color: #ee4d2e;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .clear-filters:hover {
+      text-decoration: underline;
+    }
+    .categories-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+    }
+    .cat-btn {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #ddd;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-btn i {
+      font-size: 0.9rem;
+      color: #ee4d2e;
+    }
+    .cat-btn.active {
+      background: #ee4d2e;
+      border-color: #ee4d2e;
+      color: white;
+    }
+    .cat-btn.active i {
+      color: white;
+    }
+    .cat-btn:hover:not(.active) {
+      background: #2a2a2a;
+      border-color: #444;
+    }
+
+    .result-stats {
+      margin: 8px 0 20px;
+      font-size: 0.85rem;
+      color: #aaa;
+      border-left: 3px solid #ee4d2e;
+      padding-left: 12px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      margin: 20px 0 50px;
+    }
+
+    .product-card {
+      background: #0f0f0f;
+      border-radius: 20px;
+      border: 1px solid #262626;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      backdrop-filter: blur(2px);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.8);
+      border-color: #ee4d2e40;
+    }
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #1a1a1a;
+      display: block;
+      transition: 0.3s;
+    }
+    .product-info {
+      padding: 18px 16px 20px;
+    }
+    .product-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: #f2f2f2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-category-badge {
+      display: inline-block;
+      background: #1e1e1e;
+      font-size: 0.65rem;
+      padding: 4px 10px;
+      border-radius: 30px;
+      color: #ee4d2e;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .product-price {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 12px 0 16px;
+    }
+    .product-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #aaa;
+    }
+    /* Botão estilizado igual ao anterior, agora com click para WhatsApp */
+    .btn-buy {
+      width: 100%;
+      background: #0077ff;
+      border: none;
+      padding: 12px 0;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(0,119,255,0.2);
+      text-decoration: none;
+    }
+    .btn-buy i {
+      font-size: 1rem;
+    }
+    .btn-buy:hover {
+      background: #0066dd;
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(0,119,255,0.4);
+    }
+    .no-products {
+      text-align: center;
+      padding: 60px 20px;
+      background: #0a0a0a;
+      border-radius: 32px;
+      margin: 30px 0;
+    }
+    .no-products i {
+      font-size: 3rem;
+      color: #ee4d2e;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+    .no-products p {
+      font-size: 1.1rem;
+      color: #bbb;
+    }
+
+    .footer {
+      border-top: 1px solid #1f1f1f;
+      margin-top: 20px;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6c6c6c;
+    }
+    .footer a {
+      color: #ee4d2e;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-wrapper {
+        max-width: 100%;
+      }
+      .logo h1 {
+        font-size: 1.6rem;
+      }
+      .products-grid {
+        gap: 20px;
+      }
+      .cat-btn {
+        padding: 8px 18px;
+        font-size: 0.75rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .product-title {
+        font-size: 0.9rem;
+      }
+      .product-price {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="container header-content">
+    <div class="logo">
+      <h1>Achadinhos <span>Shopee</span></h1>
+      <p>Os melhores achados em um clique</p>
+    </div>
+    <div class="search-wrapper">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Pesquise roupas, maquiagem, moda, cuidados...">
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="categories-section">
+    <div class="categories-title">
+      <h3><i class="fas fa-tags" style="color:#ee4d2e; margin-right: 8px;"></i> Categorias</h3>
+      <button class="clear-filters" id="clearFiltersBtn"><i class="fas fa-undo-alt"></i> Limpar filtros</button>
+    </div>
+    <div class="categories-scroll" id="categoriesContainer"></div>
+  </div>
+
+  <div class="result-stats" id="resultStats">
+    <i class="fas fa-cube"></i> <span id="productCount">0</span> produtos encontrados
+  </div>
+
+  <div id="productsContainer" class="products-grid"></div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>✨ Achadinhos Shopee - Atendimento via WhatsApp. Clique em "COMPRE AGORA" e fale conosco diretamente! 
+       <br> © 2025 · Todos os produtos com super descontos.</p>
+  </div>
+</footer>
+
+<script>
+  // ==============================================================
+  // 👇 SUBSTITUA O NÚMERO ABAIXO PELO SEU WHATSAPP (com DDI e DDD)
+  //    Exemplo: 5511999999999 (Brasil, 11, 999999999)
+  // ==============================================================
+  const SEU_WHATSAPP = "5511960386068";   // <-- ALTERE AQUI
+
+  // Função que redireciona para o WhatsApp com mensagem personalizada
+  function comprarWhatsApp(nomeProduto) {
+    const mensagem = `Olá! Vi o produto *${nomeProduto}* no site Achadinhos Shopee e tenho interesse em comprar. Poderia me ajudar?`;
+    const url = `https://w.app/rodrigoachadinhosltda`;
+    window.open(url, '_blank');
+  }
+  // ==============================================================
+
+  // BASE DE DADOS DE PRODUTOS (MESMA DO SEU CÓDIGO ORIGINAL)
+  const produtosData = [
+    // ELETRÔNICOS
+    { id: 1, nome: "Senbenbao X55 Fones De Ouvido TWS Sleep", preco: 12.51, categoriaSlug: "eletronicos", categoriaNome: "Eletrônicos", linkAfiliado: "https://shopee.com.br/product/1006215031/24442629738", imgUrl: "fonex55.webp" },
+    { id: 2, nome: "Carregador Portátil Indução para iPhone/Android", preco: 24.13, categoriaSlug: "eletronicos", categoriaNome: "Eletrônicos", linkAfiliado: "https://shopee.com.br/product/1585429562/22599143898", imgUrl: "carregadorportatil,webp" },
+    { id: 3, nome: "Fone de ouvido Bluetooth Sem Fio Headphone B", preco: 24.13, categoriaSlug: "eletronicos", categoriaNome: "Eletrônicos", linkAfiliado: "https://shopee.com.br/product/1396355892/22494456015", imgUrl: "headphonesemfio.webp" },
+    { id: 4, nome: "Fones de ouvido Bluetooth sem fio, BT510", preco: 53.99, categoriaSlug: "eletronicos", categoriaNome: "Eletrônicos", linkAfiliado: "https://shopee.com.br/product/1142052307/22793173055", imgUrl: "fonejbl.webp" },
+    // MODA
+    { id: 5, nome: "Conjunto Cropped e Calça Pantalona Moda Verão", preco: 69.99, categoriaSlug: "moda", categoriaNome: "Moda", linkAfiliado: "https://shopee.com.br/product/1044411981/18698820795", imgUrl: "conjuntopantalona.webp" },
+    { id: 6, nome: "Calça Pantalona Alfaiataria Premium Com Bolso PROMOÇÃO", preco: 29.90, categoriaSlug: "moda", categoriaNome: "Moda", linkAfiliado: "https://shopee.com.br/product/1077139873/44451988896", imgUrl: "calçapantalonamoderna.webp" },
+    { id: 7, nome: "Kit 5 Calcinhas Sem costura Tanga corte a Laser Não Marca", preco: 16.78, categoriaSlug: "moda", categoriaNome: "Moda", linkAfiliado: "https://shopee.com.br/product/1351844299/21498186108", imgUrl: "kitcalcinha.webp" },
+    { id: 8, nome: "Calça Jeans Feminina Wide Leg Pantalona Cinza Grafite", preco: 81.61, categoriaSlug: "moda", categoriaNome: "Moda", linkAfiliado: "https://shopee.com.br/product/1272731588/23098224139", imgUrl: "calçapantalonagrafite.webp" },
+    // CASA E JARDIM
+    { id: 9, nome: "Jogo de Lençol 400 Fios Micropercal Com Fronha em Ponto Palito", preco: 33.90, categoriaSlug: "casa-jardim", categoriaNome: "Casa e Jardim", linkAfiliado: "https://shopee.com.br/product/552896405/16692338189", imgUrl: "jogodelencol.webp" },
+    { id: 10, nome: "Mesa de Cabeceira Retrô Compacta com Nicho", preco: 31.90, categoriaSlug: "casa-jardim", categoriaNome: "Casa e Jardim", linkAfiliado: "https://shopee.com.br/product/594157579/21599248399", imgUrl: "mesadecabiceira.webp" },
+    { id: 11, nome: "Chaleira Elétrica Inox 1,8l Automática Aquecimento Rápido Prateado 127v", preco: 49.90, categoriaSlug: "casa-jardim", categoriaNome: "Casa e Jardim", linkAfiliado: "https://shopee.com.br/product/1470144113/58209324154", imgUrl: "chaleiraeletrica.webp" },
+    { id: 12, nome: "Capa Para Colchão Impermeavel Matelado Com Elastico", preco: 13.80, categoriaSlug: "casa-jardim", categoriaNome: "Casa e Jardim", linkAfiliado: "https://shopee.com.br/product/300779622/22992945609", imgUrl: "capaparacolchaodecasal.webp" },
+    // SAÚDE E BELEZA
+    { id: 13, nome: "Pistola de massagem elétrica, massageador", preco: 28.76, categoriaSlug: "saude-beleza", categoriaNome: "Saúde e Beleza", linkAfiliado: "https://shopee.com.br/product/391739739/17460396643", imgUrl: "pistolademassagem.webp" },
+    { id: 14, nome: "Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana", preco: 39.13, categoriaSlug: "saude-beleza", categoriaNome: "Saúde e Beleza", linkAfiliado: "https://shopee.com.br/product/395166866/23994387054", imgUrl: "kitduplarenovadores.webp" },
+    { id: 15, nome: "KIT BODY SPLASH MASCULINO BARBARIUS E MIDTOWN 200ML", preco: 85.41, categoriaSlug: "saude-beleza", categoriaNome: "Saúde e Beleza", linkAfiliado: "https://shopee.com.br/product/1295467768/55050251437", imgUrl: "bodysplashmasculino.webp" },
+    { id: 16, nome: "Depilador Indolor Caneta Sobrancelha Removedor Instantâneo", preco: 10.99, categoriaSlug: "saude-beleza", categoriaNome: "Saúde e Beleza", linkAfiliado: "https://shopee.com.br/product/465623800/18099356042", imgUrl: "canetadepiladora.webp" },
+    // CRIANÇAS E BEBÊS
+    { id: 17, nome: "Brinquedo Educativo Montessori", preco: 99.90, categoriaSlug: "criancas-bebes", categoriaNome: "Crianças e Bebês", linkAfiliado: "https://shopee.com.br/product/676767/1414", imgUrl: "imagem-produto-17.jpg" },
+    { id: 18, nome: "Berço Portátil Dobrável", preco: 359.90, categoriaSlug: "criancas-bebes", categoriaNome: "Crianças e Bebês", linkAfiliado: "https://shopee.com.br/product/787878/1515", imgUrl: "imagem-produto-18.jpg" },
+    { id: 19, nome: "Mamadeira Anticólica 240ml", preco: 39.90, categoriaSlug: "criancas-bebes", categoriaNome: "Crianças e Bebês", linkAfiliado: "https://shopee.com.br/product/898989/1616", imgUrl: "imagem-produto-19.jpg" },
+    // MÓVEIS
+    { id: 20, nome: "Mesa De Led Luz Branco Desenho Transposição A4 Profissional", preco: 33.99, categoriaSlug: "moveis", categoriaNome: "Móveis", linkAfiliado: "https://shopee.com.br/product/1270370833/23598384697", imgUrl: "mesadeled.webp" },
+    { id: 21, nome: "Kit 2 Mesa de Cabeceira Retrô Compacta com Nicho para Quarto", preco: 57.80, categoriaSlug: "moveis", categoriaNome: "Móveis", linkAfiliado: "https://shopee.com.br/product/594157579/19897682210", imgUrl: "kitmesa2cabiceiras.webp" },
+    { id: 22, nome: "8 Peças Protetor De Silicone Para Quina De Mesa Protetor De Quina Móveis", preco: 9.90, categoriaSlug: "moveis", categoriaNome: "Móveis", linkAfiliado: "https://shopee.com.br/product/832040275/22313259134", imgUrl: "protetordecilicone.webp" },
+    { id: 23, nome: "Esteira Suporte Porta Controle e Copos Para Sofá", preco: 15.99, categoriaSlug: "moveis", categoriaNome: "Móveis", linkAfiliado: "https://shopee.com.br/product/423649097/58206085469", imgUrl: "suporteparasofa.webp" },
+    // ESPORTES
+    { id: 24, nome: "Bola de Futebol Society", preco: 89.90, categoriaSlug: "esportes", categoriaNome: "Esportes", linkAfiliado: "https://shopee.com.br/product/181920/2020", imgUrl: "imagem-produto-24.jpg" },
+    { id: 25, nome: "Raquete de Tênis Iniciante", preco: 149.90, categoriaSlug: "esportes", categoriaNome: "Esportes", linkAfiliado: "https://shopee.com.br/product/212223/2121", imgUrl: "imagem-produto-25.jpg" },
+    // ÓTICAS E CÂMERAS
+    { id: 26, nome: "Camera Externa Ip a Prova D'água Wifi Dupla 2 Em 1 com Visao Noturna C/ Infravermelho monitor-G1", preco: 123.50, categoriaSlug: "oticas-cameras", categoriaNome: "Óticas e Câmeras", linkAfiliado: "https://shopee.com.br/product/711141644/22297767438", imgUrl: "id26.webp" },
+    { id: 27, nome: "Tripé Universal Com Nível Câmeras Celulares 1,02m Pronto Entrega", preco: 19.00, categoriaSlug: "oticas-cameras", categoriaNome: "Óticas e Câmeras", linkAfiliado: "https://shopee.com.br/product/391739739/18799077517", imgUrl: "id27.webp" },
+    { id: 28, nome: "Ring Light Iluminador 10 Polegadas Com Tripé De 2.10 Metro SU", preco: 56.99, categoriaSlug: "oticas-cameras", categoriaNome: "Óticas e Câmeras", linkAfiliado: "https://shopee.com.br/product/1120912863/22994798911", imgUrl: "id28.webp" },
+    { id: 29, nome: "2 Mini Microfone De Lapela Sem Fio Com Cancelamento De Ruído Magnético Profissional Para IPhone Android Type C", preco: 39.89, categoriaSlug: "oticas-cameras", categoriaNome: "Óticas e Câmeras", linkAfiliado: "https://shopee.com.br/product/1103946075/22894311326", imgUrl: "id29.webp" },
+    // MÍDIA
+    { id: 30, nome: "Livro Best-seller 'A Revolução'", preco: 49.90, categoriaSlug: "midia", categoriaNome: "Mídia", linkAfiliado: "https://shopee.com.br/product/363738/2626", imgUrl: "imagem-produto-30.jpg" },
+    { id: 31, nome: "Headphone Gaming Surround", preco: 199.90, categoriaSlug: "midia", categoriaNome: "Mídia", linkAfiliado: "https://shopee.com.br/product/394041/2727", imgUrl: "imagem-produto-31.jpg" },
+    { id: 32, nome: "Pen Drive 128GB USB 3.0", preco: 49.90, categoriaSlug: "midia", categoriaNome: "Mídia", linkAfiliado: "https://shopee.com.br/product/424344/2828", imgUrl: "imagem-produto-32.jpg" }
+  ];
+
+  // CATEGORIAS (mesmo do original)
+  const categoriasList = [
+    { slug: "todos", nome: "Todos", icone: "fas fa-th-large" },
+    { slug: "eletronicos", nome: "Eletrônicos", icone: "fas fa-microchip" },
+    { slug: "moda", nome: "Moda", icone: "fas fa-tshirt" },
+    { slug: "casa-jardim", nome: "Casa e Jardim", icone: "fas fa-leaf" },
+    { slug: "saude-beleza", nome: "Saúde e Beleza", icone: "fas fa-heartbeat" },
+    { slug: "criancas-bebes", nome: "Crianças e Bebês", icone: "fas fa-baby-carriage" },
+    { slug: "moveis", nome: "Móveis", icone: "fas fa-couch" },
+    { slug: "esportes", nome: "Esportes", icone: "fas fa-futbol" },
+    { slug: "oticas-cameras", nome: "Óticas e Câmeras", icone: "fas fa-camera" },
+    { slug: "midia", nome: "Mídia", icone: "fas fa-book" }
+  ];
+
+  let categoriaAtiva = "todos";
+  let termoBusca = "";
+
+  const categoriesContainer = document.getElementById("categoriesContainer");
+  const searchInput = document.getElementById("searchInput");
+  const productsContainer = document.getElementById("productsContainer");
+  const resultStatsSpan = document.getElementById("productCount");
+  const clearBtn = document.getElementById("clearFiltersBtn");
+
+  function renderCategories() {
+    categoriesContainer.innerHTML = "";
+    categoriasList.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = `cat-btn ${categoriaAtiva === cat.slug ? "active" : ""}`;
+      btn.innerHTML = `<i class="${cat.icone}"></i> ${cat.nome}`;
+      btn.dataset.slug = cat.slug;
+      btn.addEventListener("click", () => {
+        categoriaAtiva = cat.slug;
+        renderCategories();
+        aplicarFiltros();
+      });
+      categoriesContainer.appendChild(btn);
+    });
+  }
+
+  function getProdutosFiltrados() {
+    let filtrados = [...produtosData];
+    if (categoriaAtiva !== "todos") {
+      filtrados = filtrados.filter(prod => prod.categoriaSlug === categoriaAtiva);
+    }
+    if (termoBusca.trim() !== "") {
+      const lowerTerm = termoBusca.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      filtrados = filtrados.filter(prod => 
+        prod.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(lowerTerm)
+      );
+    }
+    return filtrados;
+  }
+
+  function renderProdutos() {
+    const produtosFiltrados = getProdutosFiltrados();
+    resultStatsSpan.innerText = produtosFiltrados.length;
+
+    if (produtosFiltrados.length === 0) {
+      productsContainer.innerHTML = `
+        <div class="no-products">
+          <i class="fas fa-search"></i>
+          <p>Nenhum produto encontrado 😢<br>Tente outra categoria ou palavra-chave.</p>
+        </div>
+      `;
+      return;
+    }
+
+    productsContainer.innerHTML = produtosFiltrados.map(prod => {
+      const imgUrl = prod.imgUrl && prod.imgUrl.trim() !== "" ? prod.imgUrl : "https://picsum.photos/id/1/400/300";
+      // Escapar aspas simples no nome do produto para o onclick
+      const nomeEscapado = prod.nome.replace(/'/g, "\\'");
+      return `
+        <div class="product-card" data-id="${prod.id}">
+          <img class="product-img" src="${imgUrl}" alt="${prod.nome}" loading="lazy" onerror="this.src='https://picsum.photos/id/1/400/300'">
+          <div class="product-info">
+            <span class="product-category-badge"><i class="fas fa-tag"></i> ${prod.categoriaNome}</span>
+            <h3 class="product-title">${prod.nome}</h3>
+            <div class="product-price">
+              R$ ${prod.preco.toFixed(2)} <span>ou até 12x</span>
+            </div>
+            <!-- Botão modificado para abrir o WhatsApp -->
+            <button class="btn-buy" onclick="comprarWhatsApp('${nomeEscapado}')">
+              <i class="fab fa-whatsapp"></i> COMPRE AGORA
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function aplicarFiltros() {
+    renderProdutos();
+  }
+
+  let timeoutBusca;
+  function onSearchChange() {
+    if (timeoutBusca) clearTimeout(timeoutBusca);
+    timeoutBusca = setTimeout(() => {
+      termoBusca = searchInput.value;
+      aplicarFiltros();
+    }, 250);
+  }
+
+  function limparFiltros() {
+    categoriaAtiva = "todos";
+    termoBusca = "";
+    searchInput.value = "";
+    renderCategories();
+    aplicarFiltros();
+  }
+
+  function init() {
+    renderCategories();
+    aplicarFiltros();
+    searchInput.addEventListener("input", onSearchChange);
+    clearBtn.addEventListener("click", limparFiltros);
+  }
+
+  init();
+</script>
+</body>
+</html>
